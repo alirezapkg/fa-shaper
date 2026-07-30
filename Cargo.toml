@@ -1,0 +1,13 @@
+[package]
+name = "fa-shaper"
+version = "0.1.0"
+edition = "2021"
+authors = ["ali reza <lordiroh3@gmail.com>"]
+description = "A lightweight, zero-dependency Persian text reshaper and RTL layout helper for Rust GUI frameworks (like egui)."
+license = "MIT"
+repository = "https://github.com/alirezapkg/fa-shaper"
+readme = "README.md"
+keywords = ["persian", "farsi", "reshaper", "shaper", "rtl"]
+categories = ["gui", "text-processing", "localization"]
+
+[dependencies]

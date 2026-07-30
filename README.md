@@ -1,2 +1,59 @@
 # fa-shaper
-A lightweight, zero-dependency Persian text reshaper and RTL layout helper for Rust GUI frameworks (like egui).
+
+ابزاری ساده و سبک برای پردازش متون فارسی و اصلاح RTL در Rust.
+
+این ابزار برای محیط‌های گرافیکی (مانند egui) که از چیدمان راست‌به‌چپ (RTL) و اتصال حروف پشتیبانی نمی‌کنند، طراحی شده است.
+
+> ⚠️ **نکته درباره فونت:** برای نمایش درست حروف پس از پردازش، حتماً باید یک فونت فارسی (مانند Vazirmatn) در فریم‌ورک خود بارگذاری کرده باشید.
+
+## نصب
+
+در ترمینال:
+
+```bash
+cargo add fa-shaper
+
+```
+
+یا افزودن به `Cargo.toml`:
+
+```toml
+[dependencies]
+fa-shaper = "0.1.0"
+
+```
+
+## نحوه استفاده
+
+با اضافه کردن `use fa_shaper::*;` به توابع و Extension متدها دسترسی خواهید داشت.
+
+### ۱. اصلاح و چسباندن حروف (Reshape)
+
+```rust
+use fa_shaper::*;
+
+fn main() {
+    // استفاده از تابع
+    let text1 = reshape("درود 123");
+
+    // یا استفاده به صورت Extension متد
+    let text2 = "درود بر شما".reshape_fa();
+}
+
+```
+
+### ۲. تبدیل اعداد (فارسی / انگلیسی)
+
+```rust
+use fa_shaper::*;
+
+fn main() {
+    // تبدیل اعداد انگلیسی به فارسی
+    let fa_num = "کد: 1234".to_fa_digits(); // کد: ۱۲۳۴
+
+    // تبدیل اعداد فارسی/عربی به انگلیسی (مثلاً برای پارس کردن به عدد)
+    let en_num = "۱۲۳۴".to_en_digits(); // "1234"
+    let parsed: i32 = "۱۲۳۴".to_en_digits().parse().unwrap();
+}
+
+```
